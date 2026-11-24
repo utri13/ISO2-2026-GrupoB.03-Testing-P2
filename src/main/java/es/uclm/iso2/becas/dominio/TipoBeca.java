@@ -8,8 +8,8 @@ public enum TipoBeca {
 
     EXCELENCIA("Beca de Excelencia", "Exención total de tasas más dotación de 1.000 €"),
     RESIDENCIA("Beca de Residencia", "Exención total más ayuda de alojamiento"),
-    INCLUSION("Beca de Inclusión", "Exención total más dotación de apoyo tecnológico"),
     FAMILIA_NUMEROSA("Beca de Familia Numerosa", "Exención total de tasas"),
+    INCLUSION("Beca de Inclusión", "Exención total más dotación de apoyo tecnológico"),
     NINGUNA("Sin beca", "El estudiante no cumple los requisitos de ninguna beca");
 
     private final String nombre;

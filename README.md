@@ -15,22 +15,25 @@ Paso 1 (implementación del programa) del segundo trabajo de ISO II.
 
 El dominio no depende de la interfaz de usuario.
 
-## Reglas implementadas
+## Reglas implementadas (tal cual el enunciado)
 
-| Beca | Condiciones |
-|---|---|
-| Excelencia | nota ≥ 8,5 y renta < 30.000 € |
-| Residencia | 6,5 ≤ nota < 8,5, renta < 20.000 € y distancia > 50 km |
-| Inclusión | discapacidad ≥ 33 % y nota ≥ 5,0 |
-| Familia Numerosa | nota ≥ 5,0, renta < 15.000 € y hermanos ≥ 3 |
+Se comprueban en este orden y se asigna la primera que se cumpla:
+
+| Orden | Beca | Condiciones |
+|---|---|---|
+| 1 | Excelencia | nota ≥ 8,5 y renta < 30.000 € |
+| 2 | Residencia | 6,5 ≤ nota ≤ 8,4, renta < 20.000 € y distancia > 50 km |
+| 3 | Familia Numerosa | nota ≥ 5,0, renta < 15.000 € y hermanos ≥ 3 |
+| 4 | Inclusión | discapacidad ≥ 33 % y nota ≥ 5,0 |
+
+Si no se cumple ninguna regla se devuelve `TipoBeca.NINGUNA`.
 
 ## Suposiciones (ambigüedades del enunciado)
 
-1. **Hueco entre 8,4 y 8,5**: la Beca de Residencia se aplica a notas en [6,5 ; 8,5).
-2. **Solapamientos**: un estudiante puede cumplir varias becas a la vez. Se le asigna una sola con
-   la prioridad **Excelencia > Residencia > Inclusión > Familia Numerosa**.
-3. **Hermanos**: no se cuenta al propio estudiante.
-4. **Ninguna beca**: si no se cumple ninguna regla se devuelve `TipoBeca.NINGUNA`.
+1. **Varias becas a la vez**: si un estudiante cumple más de una regla, se le asigna la primera
+   en el orden en que aparecen en el enunciado (Excelencia, Residencia, Familia Numerosa, Inclusión).
+2. **Notas entre 8,4 y 8,5** (p. ej. 8,45): se respetan los límites del enunciado, así que no
+   cumplen ni Excelencia (≥ 8,5) ni Residencia (≤ 8,4).
 
 ## Validación de datos (lanza `DatosEstudianteInvalidosException`)
 

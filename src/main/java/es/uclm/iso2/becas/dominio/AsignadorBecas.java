@@ -3,28 +3,15 @@ package es.uclm.iso2.becas.dominio;
 /**
  * Lógica de negocio: decide qué beca corresponde a un estudiante.
  *
- * Suposiciones tomadas ante las ambigüedades del enunciado:
- *  - La Beca de Residencia cubre notas en el intervalo [6,5 ; 8,5), para no dejar
- *    sin beca las notas entre 8,4 y 8,5.
- *  - Si un estudiante cumple varias becas, se le asigna una sola según esta prioridad:
- *    Excelencia > Residencia > Inclusión > Familia Numerosa.
- *  - El número de hermanos no incluye al propio estudiante.
- *  - Si no cumple ninguna beca se devuelve TipoBeca.NINGUNA (no es un error).
+ * Las reglas se comprueban en el mismo orden en el que aparecen en el enunciado
+ * y se asigna la primera que se cumpla:
+ *  1. Excelencia:       nota >= 8,5 y renta < 30.000
+ *  2. Residencia:       nota entre 6,5 y 8,4, renta < 20.000 y distancia > 50 km
+ *  3. Familia Numerosa: nota >= 5,0, renta < 15.000 y hermanos >= 3
+ *  4. Inclusión:        discapacidad >= 33 y nota >= 5,0
+ * Si no se cumple ninguna se devuelve TipoBeca.NINGUNA.
  */
 public class AsignadorBecas {
-
-    public static final double NOTA_EXCELENCIA = 8.5;
-    public static final double RENTA_MAX_EXCELENCIA = 30000;
-
-    public static final double NOTA_MIN_RESIDENCIA = 6.5;
-    public static final double RENTA_MAX_RESIDENCIA = 20000;
-    public static final double DISTANCIA_MIN_RESIDENCIA = 50;
-
-    public static final double NOTA_MINIMA_BECA = 5.0;
-    public static final int DISCAPACIDAD_MIN_INCLUSION = 33;
-
-    public static final double RENTA_MAX_FAMILIA_NUMEROSA = 15000;
-    public static final int HERMANOS_MIN_FAMILIA_NUMEROSA = 3;
 
     public TipoBeca asignarBeca(Estudiante estudiante) {
         if (estudiante == null) {
@@ -33,23 +20,20 @@ public class AsignadorBecas {
 
         double nota = estudiante.getNotaMedia();
         double renta = estudiante.getRentaFamiliar();
+        double distancia = estudiante.getDistanciaKm();
+        int discapacidad = estudiante.getGradoDiscapacidad();
+        int hermanos = estudiante.getNumHermanos();
 
-        if (nota >= NOTA_EXCELENCIA && renta < RENTA_MAX_EXCELENCIA) {
+        if (nota >= 8.5 && renta < 30000) {
             return TipoBeca.EXCELENCIA;
-        }
-        if (nota >= NOTA_MIN_RESIDENCIA && nota < NOTA_EXCELENCIA
-                && renta < RENTA_MAX_RESIDENCIA
-                && estudiante.getDistanciaKm() > DISTANCIA_MIN_RESIDENCIA) {
+        } else if (nota >= 6.5 && nota <= 8.4 && renta < 20000 && distancia > 50) {
             return TipoBeca.RESIDENCIA;
-        }
-        if (estudiante.getGradoDiscapacidad() >= DISCAPACIDAD_MIN_INCLUSION
-                && nota >= NOTA_MINIMA_BECA) {
-            return TipoBeca.INCLUSION;
-        }
-        if (nota >= NOTA_MINIMA_BECA && renta < RENTA_MAX_FAMILIA_NUMEROSA
-                && estudiante.getNumHermanos() >= HERMANOS_MIN_FAMILIA_NUMEROSA) {
+        } else if (nota >= 5.0 && renta < 15000 && hermanos >= 3) {
             return TipoBeca.FAMILIA_NUMEROSA;
+        } else if (discapacidad >= 33 && nota >= 5.0) {
+            return TipoBeca.INCLUSION;
+        } else {
+            return TipoBeca.NINGUNA;
         }
-        return TipoBeca.NINGUNA;
     }
 }
