@@ -1,9 +1,5 @@
 package es.uclm.iso2.becas.dominio;
 
-/**
- * Tipos de beca que puede recibir un estudiante.
- * NINGUNA se usa cuando el estudiante no cumple los requisitos de ninguna beca.
- */
 public enum TipoBeca {
 
     EXCELENCIA("Beca de Excelencia", "Exención total de tasas más dotación de 1.000 €"),

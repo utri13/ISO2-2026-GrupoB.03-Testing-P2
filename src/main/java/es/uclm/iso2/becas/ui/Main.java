@@ -5,10 +5,6 @@ import es.uclm.iso2.becas.dominio.DatosEstudianteInvalidosException;
 import es.uclm.iso2.becas.dominio.Estudiante;
 import es.uclm.iso2.becas.dominio.TipoBeca;
 
-/**
- * Punto de entrada del programa. Solo se encarga de pedir los datos y mostrar el resultado;
- * la decisión la toma AsignadorBecas (capa de dominio).
- */
 public class Main {
 
     public static void main(String[] args) {

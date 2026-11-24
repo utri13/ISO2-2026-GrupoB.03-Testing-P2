@@ -1,10 +1,5 @@
 package es.uclm.iso2.becas.dominio;
 
-/**
- * Datos de un estudiante necesarios para asignarle una beca.
- * Los datos se validan al construir el objeto (a través de los setters privados),
- * de modo que nunca puede existir un Estudiante con datos inválidos.
- */
 public class Estudiante {
 
     public static final double NOTA_MINIMA = 0.0;

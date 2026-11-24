@@ -1,16 +1,5 @@
 package es.uclm.iso2.becas.dominio;
 
-/**
- * Lógica de negocio: decide qué beca corresponde a un estudiante.
- *
- * Las reglas se comprueban en el mismo orden en el que aparecen en el enunciado
- * y se asigna la primera que se cumpla:
- *  1. Excelencia:       nota >= 8,5 y renta < 30.000
- *  2. Residencia:       nota entre 6,5 y 8,4, renta < 20.000 y distancia > 50 km
- *  3. Familia Numerosa: nota >= 5,0, renta < 15.000 y hermanos >= 3
- *  4. Inclusión:        discapacidad >= 33 y nota >= 5,0
- * Si no se cumple ninguna se devuelve TipoBeca.NINGUNA.
- */
 public class AsignadorBecas {
 
     public TipoBeca asignarBeca(Estudiante estudiante) {
