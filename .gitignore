@@ -1,24 +1,7 @@
-
-# Archivos compilados de Java
-*.class
-
-# Carpetas de compilación Maven
 target/
-**/target/
-
-# Archivos de configuración de IDE
 .idea/
 *.iml
 .vscode/
-
-# Archivos de Eclipse
-.project
 .classpath
+.project
 .settings/
-
-# Archivos del sistema
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
