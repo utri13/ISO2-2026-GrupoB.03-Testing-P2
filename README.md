@@ -53,3 +53,25 @@ mvn test                  # tests + informes (Surefire y Jacoco)
 
 - Informe de Surefire: `target/surefire-reports/`
 - Informe de Jacoco: `target/site/jacoco/index.html`
+
+## Pruebas (Paso 3 – Pareja 1: Carlos y Ana)
+
+Casos diseñados por la pareja 3 (Roberto y Alejandro) en `ISO2-2026-GrupoB.03-Testing-P2`,
+implementados en JUnit 5 en la rama `hotfix`.
+
+| Clase de test | Apartado del documento | Ejecuciones |
+|---|---|---|
+| `AsignadorBecasEachUseTest` | 6. Each use (EU1-EU9, INV1-INV12, NUL) | 22 |
+| `AsignadorBecasPairwiseTest` | 7. Pairwise (PW1-PW63, INV1-INV12, NUL) | 76 |
+| `AsignadorBecasDecisionesTest` | 8. Cobertura de decisiones (DC1-DC6, S1-S5) | 12 |
+| `AsignadorBecasMCDCTest` | 9. Cobertura MC/DC (D0-D4 y constructor) | 29 |
+| `EstudianteTest` | Límites válidos, getters y `TipoBeca` | 13 |
+| `ConsolaTest` | Interfaz: lectura de datos y errores de formato | 15 |
+| `MainTest` | Integración del programa completo | 1 |
+| **Total** | | **168** |
+
+```bash
+mvn clean test                 # ejecuta los tests y genera target/site/jacoco/index.html
+mvn surefire-report:report     # informe HTML de Surefire en target/site/surefire-report.html
+mvn clean verify               # además comprueba que la cobertura de líneas es >= 80 %
+```
